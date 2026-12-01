@@ -14,3 +14,4 @@ Client: George Dowd
 - [Wireframes wide](docs/wireframe-wide-screen.png)
 - [communication](docs/02-communication-log.md)
 - [plan-architecture](docs/02-Application-Plan-and-Architecture-Classcompass.pdf)
+- [milestone3-progress-note](docs/03-milestone-progress-note.pdf)
