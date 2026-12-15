@@ -83,3 +83,29 @@ fieldset{margin:.75rem 0 0;border:1px solid var(--line);border-radius:8px}legend
   .month th,.month td{padding:.15rem;font-size:.7rem}.month td{height:3rem}
   .month small{display:none}.month td.has::after{content:"•";display:block;color:var(--accent)}
 }
+
+/* ===== Final submission additions: paste at the very end of css/main.css ===== */
+
+/* Day picker (daily view) and select styling */
+select{display:block;min-height:44px;padding:.4rem .6rem;font:inherit;border:1px solid var(--muted);border-radius:8px;background:var(--surface);color:var(--ink)}
+.day-picker{display:flex;align-items:center;gap:.75rem;margin:.25rem 0 1rem}
+.day-picker label{margin:0}
+
+/* Daily list and stacked classes */
+#daily-list .class-block{max-width:36rem;margin-bottom:.75rem}
+td .class-block + .class-block{margin-top:.5rem}
+
+/* Monthly view: today and dates */
+.month .date{font-weight:700}
+.month .today .date{display:inline-block;min-width:1.7em;padding:0 .35em;border-radius:999px;background:var(--accent);color:var(--on);text-align:center}
+
+/* Reminder banner */
+.reminder{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin:.75rem 0 0}
+.reminder p{margin:0}
+.reminder button{margin-top:0}
+
+/* Confirm dialog text */
+#confirm-dialog p{margin:.75rem 0 0}
+
+/* Invalid fields */
+input[aria-invalid="true"]{border:2px solid #b3261e}

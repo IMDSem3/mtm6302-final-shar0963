@@ -14,7 +14,11 @@
   <button type="button" id="alerts-btn" data-open="notif-dialog" aria-haspopup="dialog">Alerts</button>
 </header>
 <main>
-  <p id="next-class" class="banner" aria-live="polite">Next class: <strong>MATH 1001</strong> · Room 204 · Mon 10:00 AM</p>
+  <p id="next-class" class="banner" aria-live="polite">No upcoming classes</p>
+  <div id="reminder" class="message message--success reminder" role="alert" hidden>
+    <p id="reminder-text"></p>
+    <button type="button" id="reminder-dismiss" class="small">Dismiss</button>
+  </div>
   <div class="controls">
     <div class="views" role="group" aria-label="Schedule view">
       <button type="button" data-view="daily" aria-pressed="false">Daily</button>
@@ -23,36 +27,26 @@
     </div>
     <button type="button" id="add-btn" class="primary" data-open="add-dialog" aria-haspopup="dialog">+ Add class</button>
   </div>
-  <section id="schedule" aria-label="Class schedule">
-    <div id="view-weekly" class="view">
-      <table class="week"><caption class="sr-only">Weekly schedule</caption>
-      <thead><tr><th scope="col">Time</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th></tr></thead>
-      <tbody>
-<tr><th scope="row">9:00 AM</th><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><th scope="row">10:00 AM</th><td data-label="Mon"><article class="class-block"><p class="time">10:00 – 11:00 AM</p><h3>MATH 1001</h3><p>Room 204</p><p>Mathematics / Dr. Smith</p><button type="button" class="small" aria-label="Remove MATH 1001">Remove</button></article></td><td></td><td></td><td></td><td></td></tr>
-<tr><th scope="row">11:00 AM</th><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><th scope="row">12:00 PM</th><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><th scope="row">1:00 PM</th><td></td><td data-label="Tue"><article class="class-block"><p class="time">1:00 – 2:00 PM</p><h3>ENG 2010</h3><p>Room 105</p><p>English / Prof. Davis</p><button type="button" class="small" aria-label="Remove ENG 2010">Remove</button></article></td><td></td><td></td><td></td></tr>
-<tr><th scope="row">2:00 PM</th><td></td><td></td><td></td><td></td><td></td></tr>
-      </tbody></table>
-    </div>
+  <section id="schedule" aria-label="Class schedule" tabindex="-1">
+    <div id="empty-slot"></div>
+    <div id="view-weekly" class="view"></div>
     <div id="view-daily" class="view" hidden>
-      <h2>Monday</h2>
-      <article class="class-block"><p class="time">10:00 – 11:00 AM</p><h3>MATH 1001</h3><p>Room 204</p><p>Mathematics / Dr. Smith</p><button type="button" class="small" aria-label="Remove MATH 1001">Remove</button></article>
+      <div class="day-picker">
+        <label for="day-select">Day</label>
+        <select id="day-select">
+          <option value="Mon">Monday</option>
+          <option value="Tue">Tuesday</option>
+          <option value="Wed">Wednesday</option>
+          <option value="Thu">Thursday</option>
+          <option value="Fri">Friday</option>
+          <option value="Sat">Saturday</option>
+          <option value="Sun">Sunday</option>
+        </select>
+      </div>
+      <h2 id="daily-heading">Monday</h2>
+      <div id="daily-list"></div>
     </div>
-    <div id="view-monthly" class="view" hidden>
-      <h2>November 2026</h2>
-      <table class="month"><caption class="sr-only">Monthly schedule</caption>
-      <thead><tr><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th><th scope="col">Sun</th></tr></thead>
-      <tbody>
-<tr><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td><td class=""><span class="date">1</span></td></tr>
-<tr><td class="has"><span class="date">2</span><small>10:00 MATH 1001</small></td><td class="has"><span class="date">3</span><small>1:00 ENG 2010</small></td><td class=""><span class="date">4</span></td><td class=""><span class="date">5</span></td><td class=""><span class="date">6</span></td><td class=""><span class="date">7</span></td><td class=""><span class="date">8</span></td></tr>
-<tr><td class="has"><span class="date">9</span><small>10:00 MATH 1001</small></td><td class="has"><span class="date">10</span><small>1:00 ENG 2010</small></td><td class=""><span class="date">11</span></td><td class=""><span class="date">12</span></td><td class=""><span class="date">13</span></td><td class=""><span class="date">14</span></td><td class=""><span class="date">15</span></td></tr>
-<tr><td class="has"><span class="date">16</span><small>10:00 MATH 1001</small></td><td class="has"><span class="date">17</span><small>1:00 ENG 2010</small></td><td class=""><span class="date">18</span></td><td class=""><span class="date">19</span></td><td class=""><span class="date">20</span></td><td class=""><span class="date">21</span></td><td class=""><span class="date">22</span></td></tr>
-<tr><td class="has"><span class="date">23</span><small>10:00 MATH 1001</small></td><td class="has"><span class="date">24</span><small>1:00 ENG 2010</small></td><td class=""><span class="date">25</span></td><td class=""><span class="date">26</span></td><td class=""><span class="date">27</span></td><td class=""><span class="date">28</span></td><td class=""><span class="date">29</span></td></tr>
-<tr><td class="has"><span class="date">30</span><small>10:00 MATH 1001</small></td><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td></tr>
-      </tbody></table>
-    </div>
+    <div id="view-monthly" class="view" hidden></div>
     <template id="empty-state-template"><p class="empty"><strong>No classes yet.</strong> Choose “+ Add class” to add your first class.</p></template>
   </section>
   <div class="footer-row">
@@ -64,10 +58,10 @@
 <dialog id="add-dialog" aria-labelledby="add-h">
   <form id="add-form" novalidate>
     <div class="dhead"><h2 id="add-h">Add class</h2><button type="button" data-close>Close</button></div>
-    <label for="f-name">Class name *</label><input id="f-name" name="name" type="text" required>
-    <label for="f-room">Room number *</label><input id="f-room" name="room" type="text" required>
-    <label for="f-subject">Subject (optional)</label><input id="f-subject" name="subject" type="text">
-    <label for="f-teacher">Teacher (optional)</label><input id="f-teacher" name="teacher" type="text">
+    <label for="f-name">Class name *</label><input id="f-name" name="name" type="text" maxlength="60" required>
+    <label for="f-room">Room number *</label><input id="f-room" name="room" type="text" maxlength="20" required>
+    <label for="f-subject">Subject (optional)</label><input id="f-subject" name="subject" type="text" maxlength="60">
+    <label for="f-teacher">Teacher (optional)</label><input id="f-teacher" name="teacher" type="text" maxlength="60">
     <fieldset><legend>Day(s) of the week *</legend><div class="days"><label><input type="checkbox" name="days" value="Mon"> Mon</label><label><input type="checkbox" name="days" value="Tue"> Tue</label><label><input type="checkbox" name="days" value="Wed"> Wed</label><label><input type="checkbox" name="days" value="Thu"> Thu</label><label><input type="checkbox" name="days" value="Fri"> Fri</label><label><input type="checkbox" name="days" value="Sat"> Sat</label><label><input type="checkbox" name="days" value="Sun"> Sun</label></div></fieldset>
     <div class="row">
       <div><label for="f-start">Start time *</label><input id="f-start" name="start" type="time" required></div>
@@ -84,7 +78,7 @@
     <label class="check"><input id="n-enabled" type="checkbox"> Turn on reminders</label>
     <label for="n-minutes">Remind me this many minutes before class starts</label>
     <input id="n-minutes" type="number" min="1" max="1440" step="1" value="30" aria-describedby="n-hint">
-    <p id="n-hint" class="hint">Whole number from 1 to 1440. Default is 30.</p>
+    <p id="n-hint" class="hint">Whole number from 1 to 1440. Default is 30. Reminders appear while this page is open.</p>
     <p id="notif-error" class="message message--error" role="alert" hidden>Enter a whole number from 1 to 1440.</p>
     <p id="notif-success" class="message message--success" role="status" hidden>Notification Settings officially changed</p>
     <div class="actions"><button type="submit" class="primary">Save changes</button></div>
@@ -94,8 +88,14 @@
 <dialog id="theme-dialog" aria-labelledby="theme-h">
   <div class="dhead"><h2 id="theme-h">Customization</h2><button type="button" data-close>Close</button></div>
   <p>Theme changes the page background and the class colours.</p>
-  <div class="themes"><button type="button" data-theme="white">White (default)</button><button type="button" data-theme="red">Red</button><button type="button" data-theme="orange">Orange</button><button type="button" data-theme="yellow">Yellow</button><button type="button" data-theme="green">Green</button><button type="button" data-theme="blue">Blue</button><button type="button" data-theme="purple">Purple</button><button type="button" data-theme="pink">Pink</button><button type="button" data-theme="black">Black</button></div>
+  <div class="themes"><button type="button" data-theme="white" aria-pressed="true">White (default)</button><button type="button" data-theme="red" aria-pressed="false">Red</button><button type="button" data-theme="orange" aria-pressed="false">Orange</button><button type="button" data-theme="yellow" aria-pressed="false">Yellow</button><button type="button" data-theme="green" aria-pressed="false">Green</button><button type="button" data-theme="blue" aria-pressed="false">Blue</button><button type="button" data-theme="purple" aria-pressed="false">Purple</button><button type="button" data-theme="pink" aria-pressed="false">Pink</button><button type="button" data-theme="black" aria-pressed="false">Black</button></div>
   <p id="theme-success" class="message message--success" role="status" hidden>Theme successfully changed</p>
+</dialog>
+
+<dialog id="confirm-dialog" aria-labelledby="confirm-h">
+  <div class="dhead"><h2 id="confirm-h">Clear all classes?</h2></div>
+  <p>This removes every class and resets your saved theme, view and reminder settings. It cannot be undone.</p>
+  <div class="actions"><button type="button" id="confirm-yes" class="primary">Yes, clear everything</button><button type="button" data-close>Cancel</button></div>
 </dialog>
 <script src="./js/main.js"></script>
 </body>
